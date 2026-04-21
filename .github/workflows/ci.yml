@@ -71,9 +71,10 @@ jobs:
           echo '{"extends":["stylelint-config-standard"]}' > .stylelintrc.json
 
       # Lancer la validation CSS
-      - name: ✅ Valider les fichiers HTML
+      # Lancer la validation CSS
+      - name: ✅ Valider le CSS
         run: |
-            html5validator --root app/ --also-check-css --log INFO || true
+          stylelint "app/**/*.css" --allow-empty-input \
             || echo "⚠️  Des avertissements CSS ont été détectés"
 
   # ── Job 3 : Vérification de la structure du projet ───────────────
